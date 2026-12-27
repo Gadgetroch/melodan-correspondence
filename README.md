@@ -53,12 +53,13 @@ node install.mjs mechili
 
 It stops before changing anything if the patch does not apply or if a file already exists. Then serve `mechili/dist` with PHP. Tested with 0.9.74 and with `main` at ce8f8d6.
 
-Settings, as environment variables:
+Your own settings go in one file, which git ignores: copy `files/backend/config.example.php` to `files/backend/config.php` before installing, and put your address there. The push services require it.
+
+Folders can be moved with environment variables:
 
 | Variable | Meaning | Default |
 | --- | --- | --- |
 | `MELODAN_ASYNC_DIR`, `MELODAN_FRIENDS_DIR`, `MELODAN_PUSH_DIR` | Where matches, players and the notification key are kept | `data/…`, one level above the site |
-| `MELODAN_PUSH_CONTACT` | Your address, required by the push services | `https://example.com`, to be changed |
 
 ## Before you put it online
 

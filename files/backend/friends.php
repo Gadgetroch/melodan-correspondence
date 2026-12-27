@@ -11,7 +11,6 @@ const MAX_MATCHES = 50;
 const MAX_DEVICES = 3;
 const NAME_MAX = 32;
 const REMIND_PAUSE = 60;
-define('PUSH_CONTACT', getenv('MELODAN_PUSH_CONTACT') ?: 'https://example.com');
 
 function dataFolder(string $variable, string $name): string {
     return getenv($variable) ?: dirname(__DIR__, 2) . "/data/$name";
@@ -234,7 +233,7 @@ function alert(string $key, array $devices, string $title, string $body, array $
         $folder = dataFolder('MELODAN_PUSH_DIR', 'push');
         if (!is_dir($folder)) @mkdir($folder, 0700, true);
         $content = ['match' => $match['id'], 'title' => $title, 'body' => $body, 'link' => "./?async={$match['id']}.{$match['token']}"];
-        $gone = sendToAll($devices, $content, $match['id'], pushKey("$folder/key.pem"), PUSH_CONTACT);
+        $gone = sendToAll($devices, $content, $match['id'], pushKey("$folder/key.pem"), pushContact());
         if (!$gone) return;
         [$handle, $players] = openPlayers();
         if (!isset($players[$key])) return;

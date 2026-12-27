@@ -131,6 +131,13 @@ function sendPush(object|string $device, array $content, string $topic, OpenSSLA
     return $status === 0 || $status === 429 || $status >= 500 ? 'later' : 'refused';
 }
 
+/** The address the push services require: a setting of config.php. */
+function pushContact(): string {
+    $file = __DIR__ . '/config.php';
+    $settings = is_file($file) ? require $file : [];
+    return $settings['push_contact'] ?? 'https://example.com';
+}
+
 /** Notifies each device, retries failures, and returns the addresses that are gone. */
 function sendToAll(array $devices, array $content, string $topic, OpenSSLAsymmetricKey $key, string $contact): array {
     $gone = [];

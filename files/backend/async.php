@@ -13,7 +13,6 @@ const MAX_DEVICES = 3;
 // the most the game shows, and the length it allows
 const CHAT_LINES = 100;
 const CHAT_TEXT = 120;
-define('PUSH_CONTACT', getenv('MELODAN_PUSH_CONTACT') ?: 'https://example.com');
 const KINDS = ['action', 'undo', 'battleEnd', 'quit', 'over'];
 const JSON_STYLE = JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION;
 
@@ -159,7 +158,7 @@ function alertSeat(string $id, object $match, int $seat): void {
     $devices = devices($match)[$seat];
     if (!$devices) return;
     try {
-        $gone = sendToAll($devices, turnContent($id, $match, $seat), $id, serverKey(), PUSH_CONTACT);
+        $gone = sendToAll($devices, turnContent($id, $match, $seat), $id, serverKey(), pushContact());
         if (!$gone) return;
         [$handle, $match] = openMatch($id);
         setDevices($handle, $match, $seat, array_values(array_filter(devices($match)[$seat], static fn($device) => !in_array(endpointOf($device), $gone, true))));
@@ -188,7 +187,7 @@ function subscribe(object $body): never {
 function testPush(object $body): never {
     $device = cleanDevice($body) ?? refuse('bad-endpoint');
     $content = ['title' => 'Test successful', 'body' => "You will be notified here when it's your turn.", 'link' => './?async=list'];
-    $result = sendPush($device, $content, 'test', serverKey(), PUSH_CONTACT);
+    $result = sendPush($device, $content, 'test', serverKey(), pushContact());
     if ($result !== 'sent') refuse("push-$result");
     reply(['ok' => true]);
 }
