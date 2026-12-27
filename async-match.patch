@@ -1,0 +1,22 @@
+diff --git a/src/main.ts b/src/main.ts
+index bf1d5f0..b673b4e 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -98,6 +98,7 @@ import {
+ } from './game/level';
+ import { readZip, writeZip } from './game/content/zip';
+ import { applyScenarioToSettings } from './game/scenario/scenarioSettings';
++import { startAsync } from './game/asyncMatch';
+ import { initDraftStore, loadStoredDraft } from './game/scenario/editorDraft';
+ import {
+     loadCustomGameConfig,
+@@ -5588,7 +5589,8 @@ const starMpMarker = loadStarResumeMarker();
+ const spSave = loadSinglePlayer();
+ // the editor's autosaved draft (IndexedDB) — the menu and a reload into the editor read it
+ await initDraftStore();
+-if (bulkVerify) {
++if (await startAsync(bindGuestSession)) {
++} else if (bulkVerify) {
+     // seeded by replays.html's Bulk Verify button just before navigating
+     // here — outranks stale local state for the same reason ?verify=/
+     // ?watch= do below
