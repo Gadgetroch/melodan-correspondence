@@ -108,5 +108,5 @@
     }
 
     window.melodanInvite = open;
-    if (openToken && player()) window.addEventListener('melodan-hud', ({ detail }) => addToMenu(detail));
+    if (openToken && player()) window.addEventListener('mechili:match', ({ detail }) => addToMenu(detail.game.hud));
 })();

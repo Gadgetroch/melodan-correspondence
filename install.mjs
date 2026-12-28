@@ -39,6 +39,8 @@ const late = list(join(here, 'plugins')).filter((file) => !early.includes(file))
 const tags = (all, how) => all.map((file) => `<script ${how}src="./${basename(file)}"></script>\n  `).join('');
 for (const file of [...early, ...late]) copyFileSync(file, join(source, 'dist', basename(file)));
 // plugins/early must run before the game's own code
-html = html.replace(FIRST_MODULE, (found) => tags(early, '') + found).replace('</head>', () => `${tags(late, 'defer ')}</head>`);
+// the game only sends mechili:match to a page that names its plugins; it shows them in a room's chat
+const told = "<script>(window.melodanPlugins ??= []).push('melodan-correspondence')</script>\n  ";
+html = html.replace(FIRST_MODULE, (found) => told + tags(early, '') + found).replace('</head>', () => `${tags(late, 'defer ')}</head>`);
 writeFileSync(page, html);
 console.log(`${early.length + late.length} plugins added to ${page}`);

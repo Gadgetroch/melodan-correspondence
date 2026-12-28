@@ -39,19 +39,18 @@ An unofficial add-on for [Melodan](https://github.com/alexanderthurn/mechili): t
 | `turn-recap.js`, `moves.js`, `game-names.js` | What was played this round and the last one, and a way back into a turn the opponent has not answered yet |
 | `early/battle-rewatch.js`, `rewatch-view.js` | Watch the last battle again |
 | `rematch.js` | A rematch against the same friend |
-| `early/calm-shop.js` | From the [performance plugins](https://github.com/Gadgetroch/melodan-performance-plugins): here it tells `match-invite.js` when the match and its HUD exist |
 
 ## Install
 
 You need Node, PHP with `openssl` and `mbstring`, and a copy of the game's source with its dependencies installed.
 
 ```
-git clone --branch v0.9.74 https://github.com/alexanderthurn/mechili
+git clone --branch v0.9.79 https://github.com/alexanderthurn/mechili
 (cd mechili && npm ci)
 node install.mjs mechili
 ```
 
-It stops before changing anything if the patch does not apply or if a file already exists. Then serve `mechili/dist` with PHP. Tested with 0.9.74 and with `main` at ce8f8d6.
+It stops before changing anything if the patch does not apply or if a file already exists. Then serve `mechili/dist` with PHP. Tested with 0.9.79. The "Invite a friend" entry of the match menu needs 0.9.79 or later: it relies on the game's experimental `mechili:match` event.
 
 Your own settings go in one file, which git ignores: copy `files/backend/config.example.php` to `files/backend/config.php` before installing, and put your address there. The push services require it.
 
