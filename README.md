@@ -1,5 +1,7 @@
 # Melodan correspondence mode
 
+> **The version proposed for the game itself is in [pull request 10](https://github.com/alexanderthurn/mechili/pull/10).** It is newer and safer: each player has a private key instead of only a name, so nobody can play in somebody else's place. This repository keeps the first version, made for a group of friends behind one shared password.
+
 An unofficial add-on for [Melodan](https://github.com/alexanderthurn/mechili): two friends play a match **without being online at the same time**. Each one plays the turn when they have a moment, closes the page, and gets a notification when it is their turn again.
 
 **Made with Claude** (Claude Code, Opus 5.6): the code, the tests and this text. It is not an official part of the game.
